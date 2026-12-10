@@ -4,7 +4,7 @@
 
 :root {
   --bg: #fbeef0;
-  --photo: url(../imgs/hero_ghada.jpg);
+  --photo: url(../imgs/im1.jpeg);
   --photo-fit: cover;
   --photo-pos: center top;
   --tint1: #4a0008;
@@ -68,6 +68,19 @@ body {
   background-position: var(--photo-pos);
   background-repeat: no-repeat;
   background-attachment: fixed;
+}
+
+
+/* شاشة طولية عريضة (زي Desktop site على الموبايل) */
+@media (min-width: 521px) and (max-aspect-ratio: 1/1) {
+  body {
+    justify-content: center;
+    background-size: cover;
+    background-position: left center;
+  }
+  .app {
+    margin-right: 0;
+  }
 }
 
 @media (max-width: 520px), (prefers-reduced-motion: reduce) {
