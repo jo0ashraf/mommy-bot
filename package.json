@@ -1,0 +1,13 @@
+{
+  "name": "mommy-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mommy Bot - a tiny chat toy",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

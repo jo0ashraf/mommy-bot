@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4a0008">
+    <link rel="icon" href="data:,">
+    <title>Mommy Bot</title>
+    <link rel="stylesheet" href="css/master.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ---------- الشات ---------- -->
+  <div id="chat" class="chat">
+    <header>
+      <img class="avatar" id="headAvatar" src="imgs/avatar.jpg" alt="">
+      <div class="who">
+        <h1 id="headName">Mommy</h1>
+        <p><span class="dot"></span> <span id="headLine">Online · say the magic word</span></p>
+      </div>
+      <button id="gender" class="iconbtn gbtn" type="button" title="Boy / Girl" aria-label="Boy / Girl">
+        <span id="genderLbl">B</span>
+      </button>
+      <button id="clear" class="iconbtn" type="button" title="Clear chat" aria-label="Clear chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <div id="log" aria-live="polite"></div>
+
+    <div class="row">
+      <input id="inp" type="text" maxlength="500" placeholder="Type a message" autocomplete="off" aria-label="Message">
+      <button id="send" type="button" aria-label="Send">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M2 21l21-9L2 3v7l15 2-15 2z" fill="currentColor"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

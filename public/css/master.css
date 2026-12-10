@@ -1,0 +1,561 @@
+/* =========================================================
+   Mommy Bot - master.css
+   ========================================================= */
+
+:root {
+  --bg: #fbeef0;
+  --photo: url(../imgs/hero_ghada.jpg);
+  --photo-fit: cover;
+  --photo-pos: center top;
+  --tint1: #4a0008;
+  --tint2: #170105;
+  --card: rgba(255, 255, 255, 0.88);
+  --ink: #3b1f2b;
+  --muted: #8a6a76;
+  --line: #ecd3da;
+
+  --me: #3b1f2b;
+  --me-ink: #ffffff;
+
+  --bot: #f6d3dc;
+  --accent: #c2456b;
+  --win: #c2456b;
+  --err: #8f1220;
+  --ok: #35c07a;
+
+  --shadow: 0 24px 60px rgba(58, 8, 24, 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: rgba(29, 18, 23, 0.9);
+    --card: rgba(34, 21, 27, 0.9);
+    --ink: #f7e6ec;
+    --muted: #b59aa5;
+    --line: #4a2f3b;
+
+    --me: #c2456b;
+    --me-ink: #ffffff;
+
+    --bot: #3d2530;
+    --accent: #c2456b;
+    --win: #ff8fab;
+    --err: #ff9aa6;
+
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: var(--ink);
+  font-family: "Nunito", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+
+  background-color: var(--tint1);
+  background-image: var(--photo);
+  background-size: var(--photo-fit);
+  background-position: var(--photo-pos);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@media (max-width: 520px), (prefers-reduced-motion: reduce) {
+  body { background-attachment: scroll; }
+}
+
+
+/* ---------- صندوق الشات ---------- */
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  height: min(720px, calc(100dvh - 32px));
+  margin-right: clamp(16px, 6vw, 90px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@media (max-width: 520px) {
+  .app {
+    height: 100dvh;
+    max-height: none;
+    margin-right: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+
+/* ---------- شاشة البداية ---------- */
+
+.setup[hidden] { display: none; }
+
+.setup {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 20px 22px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.setup h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.setup .sub {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  margin-bottom: 6px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card { background: rgba(255, 255, 255, 0.05); }
+}
+
+.card:hover { transform: translateY(-1px); }
+
+.card.on {
+  border-color: var(--accent);
+  background: rgba(194, 69, 107, 0.12);
+  box-shadow: 0 0 0 3px rgba(194, 69, 107, 0.14);
+}
+
+.card .face {
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.card .meta { display: flex; flex-direction: column; min-width: 0; }
+
+.card .name {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.card .tag {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.seg-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.seg-label { font-size: 0.85rem; color: var(--muted); }
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  background: rgba(194, 69, 107, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.seg button {
+  padding: 7px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.seg button.on {
+  color: #fff;
+  background: var(--accent);
+}
+
+.start {
+  margin-top: 14px;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(194, 69, 107, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.start:hover { filter: brightness(1.05); }
+.start:active { transform: scale(0.97); }
+
+.start[disabled] {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
+}
+
+
+/* ---------- الشات ---------- */
+
+.chat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat[hidden] { display: none; }
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0));
+}
+
+@media (prefers-color-scheme: dark) {
+  header { background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0)); }
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid var(--accent);
+  background: var(--bot);
+}
+
+.who { flex: 1; min-width: 0; }
+
+header h1 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+header p {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px rgba(53, 192, 122, 0.18);
+}
+
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.iconbtn:hover { color: var(--ink); border-color: var(--muted); }
+
+
+/* ---------- الرسايل ---------- */
+
+#log {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 14px 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+#log::-webkit-scrollbar { width: 8px; }
+#log::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }
+
+.line {
+  display: flex;
+  flex-direction: column;
+  max-width: 82%;
+  animation: pop 0.22s ease-out;
+}
+
+.line.me { align-self: flex-end; align-items: flex-end; }
+.line.bot { align-self: flex-start; align-items: flex-start; }
+
+.bubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  line-height: 1.45;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.me .bubble {
+  background: var(--me);
+  color: var(--me-ink);
+  border-bottom-right-radius: 6px;
+}
+
+.bot .bubble {
+  background: var(--bot);
+  border-bottom-left-radius: 6px;
+}
+
+.bot.win .bubble {
+  font-weight: 800;
+  color: var(--win);
+}
+
+.bot.err .bubble {
+  color: var(--err);
+  font-style: italic;
+}
+
+.time {
+  margin: 3px 6px 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---------- الحالة الفاضية ---------- */
+
+.empty {
+  margin: auto;
+  text-align: center;
+  padding: 8px 4px;
+  color: var(--muted);
+}
+
+.empty h2 {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.empty p {
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.chip {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(194, 69, 107, 0.1);
+  border: 1px solid rgba(194, 69, 107, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.chip:hover { background: rgba(194, 69, 107, 0.18); }
+
+
+/* ---------- بيكتب ---------- */
+
+.typing {
+  display: flex;
+  gap: 4px;
+  padding: 14px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  background: var(--muted);
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40%           { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line, .typing span, .card { animation: none; transition: none; }
+}
+
+
+/* ---------- خانة الكتابة ---------- */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input::placeholder { color: var(--muted); opacity: 0.85; }
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(194, 69, 107, 0.18);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+#send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 8px 18px rgba(194, 69, 107, 0.35);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+#send:hover { filter: brightness(1.05); }
+#send:active { transform: scale(0.94); }
+#send[disabled] { opacity: 0.5; cursor: default; box-shadow: none; }
+
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--win);
+  outline-offset: 2px;
+}
+
+/* زرار الولد/البنت الصغير جمب زرار المسح */
+.gbtn {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.gbtn:hover { background: rgba(194, 69, 107, 0.12); }
