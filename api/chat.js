@@ -3,9 +3,21 @@
 // and if anything fails the page quietly falls back to its own word lists.
 
 const API_KEY = (process.env.GEMINI_API_KEY || '').trim();
-const MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
-const GEMINI_URL =
-  'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODEL) + ':generateContent';
+
+// The free Gemini models sometimes answer 503 "high demand". Try a few in order
+// and use whichever answers first. GEMINI_MODEL, if set, is tried before these.
+const MODELS = [process.env.GEMINI_MODEL, 'gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.0-flash']
+  .filter(Boolean)
+  .map(function (m) { return String(m).trim(); })
+  .filter(function (m, i, a) { return m && a.indexOf(m) === i; });
+
+function urlFor(model) {
+  return (
+    'https://generativelanguage.googleapis.com/v1beta/models/' +
+    encodeURIComponent(model) +
+    ':generateContent'
+  );
+}
 
 const MAX_TEXT = 500;
 const RATE_LIMIT = 60;
@@ -40,7 +52,7 @@ const SCHEMA = {
   required: ['mommy', 'reply']
 };
 
-async function askMommy(text, gender) {
+async function askModel(model, text, gender) {
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt(gender) }] },
     contents: [{ role: 'user', parts: [{ text: text }] }],
@@ -52,32 +64,45 @@ async function askMommy(text, gender) {
     }
   };
 
-  const r = await fetch(GEMINI_URL, {
+  const r = await fetch(urlFor(model), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': API_KEY },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(8000)
   });
 
   if (!r.ok) {
     const detail = await r.text().catch(function () { return ''; });
-    console.error('Gemini said ' + r.status + ': ' + detail.slice(0, 300));
-    return null;
+    console.error('Gemini ' + model + ' said ' + r.status + ': ' + detail.slice(0, 200));
+    return { retry: true };
   }
 
   const data = await r.json();
   const parts =
     (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
   const raw = parts.map(function (p) { return p.text || ''; }).join('').trim();
-  if (!raw) return null;
+  if (!raw) return { retry: true };
 
   let out;
-  try { out = JSON.parse(raw); } catch (e) { return null; }
-  if (typeof out.mommy !== 'boolean') return null;
+  try { out = JSON.parse(raw); } catch (e) { return { retry: true }; }
+  if (typeof out.mommy !== 'boolean') return { retry: true };
 
   let reply = typeof out.reply === 'string' ? out.reply.trim().replace(/^["“”']+|["“”']+$/g, '') : '';
   if (reply.length > 160) reply = '';
   return { mommy: out.mommy, reply: reply || null };
+}
+
+async function askMommy(text, gender) {
+  for (let i = 0; i < MODELS.length; i++) {
+    try {
+      const out = await askModel(MODELS[i], text, gender);
+      if (out && !out.retry) return out;
+      console.error('Gemini ' + MODELS[i] + ' did not answer, trying the next model.');
+    } catch (e) {
+      console.error('Gemini ' + MODELS[i] + ' failed: ' + (e && e.message));
+    }
+  }
+  return null;
 }
 
 const hits = new Map();
@@ -94,7 +119,7 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (req.method === 'GET') {
-    return res.status(200).json({ ok: true, keyConfigured: Boolean(API_KEY), model: MODEL });
+    return res.status(200).json({ ok: true, keyConfigured: Boolean(API_KEY), models: MODELS });
   }
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'method_not_allowed' });
